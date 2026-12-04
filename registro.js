@@ -1,4 +1,5 @@
 // Registra usuarios y valida sus datos.
+//Captura sus datos y verifican que las contraseñas sean correctas.ivan
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
