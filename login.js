@@ -1,3 +1,4 @@
+// Verifica los datos e inicia sesión.
 const formulario = document.getElementById("loginForm");
 //gominolas
 formulario.addEventListener("submit", function(event) {
