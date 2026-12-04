@@ -1,119 +1,109 @@
 <!-- Este archivo muestra el catálogo de libros, permite agregarlos al carrito, realizar compras y generar comprobantes de pedido. -->
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    //hola profe
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio - Catálogo de Libros</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>Home - Book Catalog</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Estilos personalizados -->
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="bg-light">
 
-    <!-- Barra de navegación superior -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="#" onclick="mostrarSeccion('catalogo')">Punto de venta de libros, CBTIS272</a>
-            
+            <a class="navbar-brand fw-bold" href="#" onclick="mostrarSeccion('catalogo')">Book Store - CBTIS 272</a>
+
             <div class="d-flex align-items-center gap-3">
-                <!-- Botón del Carrito de Compras -->
-                <button class="btn btn-outline-light position-relative" onclick="mostrarSeccion('carrito')" title="Ver Carrito">
+                <button class="btn btn-outline-light position-relative" onclick="mostrarSeccion('carrito')" title="View Cart">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
                         <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
                     </svg>
-                    <!-- Indicador numérico del carrito -->
                     <span id="contadorCarrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                         0
                     </span>
                 </button>
 
-                <!-- Botón de Cerrar Sesión -->
-                <a href="login.html" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+                <a href="login.html" class="btn btn-outline-light btn-sm">Log Out</a>
             </div>
         </div>
     </nav>
 
-    <!-- SECCIÓN 1: CATÁLOGO DE LIBROS -->
     <div id="seccionCatalogo" class="container my-5">
         <div class="row justify-content-center">
             <div class="col-md-10">
                 <div class="card shadow p-4">
-                    <h2 class="mb-3 text-center">Venta de libros -Águilas-</h2>
-                    <p class="text-muted text-center mb-4">Haz clic en los botones de las materias para ver los detalles y precios en la tabla.</p>
+                    <h2 class="mb-3 text-center">Book Sale - Eagles</h2>
+                    <p class="text-muted text-center mb-4">Click on the subject buttons to view details and prices in the table.</p>
 
                     <div class="table-responsive">
                         <table class="table table-bordered align-middle">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Categoría / Materia</th>
-                                    <th>Descripcion</th>
-                                    <th>Precio Unitario</th>
-                                    <th class="text-center">Acción</th>
+                                    <th>Category / Subject</th>
+                                    <th>Description</th>
+                                    <th>Unit Price</th>
+                                    <th class="text-center">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Fila 1: Inglés -->
                                 <tr>
                                     <td>
                                         <button class="btn btn-primary btn-sm w-100" type="button" data-bs-toggle="collapse" data-bs-target="#detalleIngles" aria-expanded="false" aria-controls="detalleIngles">
-                                            Libro de Inglés
+                                            English Book
                                         </button>
                                     </td>
-                                    <td>Student Book (Niveles A1 - B2)</td>
+                                    <td>Student Book (Levels A1 - B2)</td>
                                     <td class="fw-bold text-success">$270.00 MXN</td>
                                     <td class="text-center">
-                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('Libro de Inglés', 270)">Comprar</button>
+                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('English Book', 270)">Buy</button>
                                     </td>
                                 </tr>
                                 <tr class="collapse bg-white" id="detalleIngles">
                                     <td colspan="4">
                                         <div class="p-3 text-muted">
-                                            <strong>Incluye:</strong> Acceso a plataforma digital de audio, ejercicios interactivos y guía del estudiante impresa. Editorial Pearson.
+                                            <strong>Includes:</strong> Access to a digital audio platform, interactive exercises, and a printed student guide. Pearson Publishing.
                                         </div>
                                     </td>
                                 </tr>
 
-                                <!-- Fila 2: Español -->
                                 <tr>
                                     <td>
                                         <button class="btn btn-secondary btn-sm w-100" type="button" data-bs-toggle="collapse" data-bs-target="#detalleEspanol" aria-expanded="false" aria-controls="detalleEspanol">
-                                            Libro de lenguaje y comunicacion
+                                            Language and Communication Book
                                         </button>
                                     </td>
-                                    <td>Literatura y Redacción Avanzada 2</td>
+                                    <td>Advanced Literature and Writing 2</td>
                                     <td class="fw-bold text-success">$250.00 MXN</td>
                                     <td class="text-center">
-                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('Libro de Lenguaje y Comunicación', 250)">Comprar</button>
+                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('Language and Communication Book', 250)">Buy</button>
                                     </td>
                                 </tr>
                                 <tr class="collapse bg-white" id="detalleEspanol">
                                     <td colspan="4">
                                         <div class="p-3 text-muted">
-                                            <strong>Incluye:</strong> Antología de textos literarios latinoamericanos y ejercicios de comprensión lectora. Editorial Santillana.
+                                            <strong>Includes:</strong> Anthology of Latin American literary texts and reading comprehension exercises. Santillana Publishing.
                                         </div>
                                     </td>
                                 </tr>
 
-                                <!-- Fila 3: Matemáticas -->
                                 <tr>
                                     <td>
                                         <button class="btn btn-success btn-sm w-100" type="button" data-bs-toggle="collapse" data-bs-target="#detalleMatematicas" aria-expanded="false" aria-controls="detalleMatematicas">
-                                            Libros de Matemáticas
+                                            Mathematics Books
                                         </button>
                                     </td>
-                                    <td>Pensamiento Matematico</td>
+                                    <td>Mathematical Thinking</td>
                                     <td class="fw-bold text-success">$250.00 MXN</td>
                                     <td class="text-center">
-                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('Libro de Matemáticas', 250)">Comprar</button>
+                                        <button class="btn btn-outline-success btn-sm" onclick="agregarAlCarrito('Mathematics Book', 250)">Buy</button>
                                     </td>
                                 </tr>
                                 <tr class="collapse bg-white" id="detalleMatematicas">
                                     <td colspan="4">
                                         <div class="p-3 text-muted">
-                                            <strong>Incluye:</strong> Formulario recortable, solucionario de ejercicios complejos y acceso a asesorías en video.
+                                            <strong>Includes:</strong> Cut-out formula sheet, solutions to complex exercises, and access to video tutorials.
                                         </div>
                                     </td>
                                 </tr>
@@ -125,97 +115,91 @@
         </div>
     </div>
 
-    <!-- SECCIÓN 2: VISTA DEL CARRITO Y FORMULARIO DE PAGO -->
     <div id="seccionCarrito" class="container my-5" style="display: none;">
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card shadow p-4">
-                    <h3 class="mb-3 text-center">🛒 Tu Carrito de Libros</h3>
+                    <h3 class="mb-3 text-center">🛒 Your Shopping Cart</h3>
                     <ul id="listaCarrito" class="list-group mb-3">
-                        <!-- Los productos seleccionados se cargan aquí de forma dinámica -->
                     </ul>
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5>Total a pagar: <span id="totalPagar" class="text-success">$0.00 MXN</span></h5>
-                        <button class="btn btn-secondary btn-sm" onclick="mostrarSeccion('catalogo')">Seguir comprando</button>
+                        <h5>Total to Pay: <span id="totalPagar" class="text-success">$0.00 MXN</span></h5>
+                        <button class="btn btn-secondary btn-sm" onclick="mostrarSeccion('catalogo')">Continue Shopping</button>
                     </div>
 
                     <hr>
 
-                    <!-- Formulario de Datos y Pago -->
-                    <h4 class="mb-3">Datos para la entrega</h4>
+                    <h4 class="mb-3">Delivery Information</h4>
                     <form id="formCheckout" onsubmit="procesarCompra(event)">
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Nombre</label>
+                                <label class="form-label">First Name</label>
                                 <input type="text" class="form-control" id="checkoutNombre" required>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Apellido Paterno</label>
+                                <label class="form-label">Last Name</label>
                                 <input type="text" class="form-control" id="checkoutApellidoP" required>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Número de Control</label>
+                                <label class="form-label">Student ID</label>
                                 <input type="text" class="form-control" id="checkoutControl" required>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Método de Pago</label>
+                            <label class="form-label">Payment Method</label>
                             <select class="form-select" id="metodoPago" required>
-                                <option value="">Seleccione una opción</option>
-                                <option value="Efectivo">Efectivo (Pago al recoger)</option>
-                                <option value="Tarjeta">Tarjeta de Crédito / Débito</option>
+                                <option value="">Select an option</option>
+                                <option value="Efectivo">Cash (Pay upon pickup)</option>
+                                <option value="Tarjeta">Credit / Debit Card</option>
                             </select>
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100">Confirmar Pedido y Generar Cita</button>
+                        <button type="submit" class="btn btn-success w-100">Confirm Order and Generate Appointment</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- SECCIÓN 3: COMPROBANTE DE CITA -->
     <div id="seccionComprobante" class="container my-5" style="display: none;">
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card shadow p-4 border-success">
-                    <h3 class="text-success text-center mb-3">¡Pedido Registrado con Éxito!</h3>
-                    <p class="text-center text-muted">Guarda o presenta los siguientes datos para pasar por tus libros.</p>
-                    
+                    <h3 class="text-success text-center mb-3">Order Successfully Registered!</h3>
+                    <p class="text-center text-muted">Save or present the following information to pick up your books.</p>
+
                     <hr>
-                    
+
                     <div class="mb-3">
-                        <p><strong>Alumno(a):</strong> <span id="compNombreUsuario"></span></p>
-                        <p><strong>Número de Control:</strong> <span id="compControlUsuario"></span></p>
-                        <p><strong>Forma de Pago:</strong> <span id="compMetodoPago"></span></p>
-                        <p><strong>Total Pagado:</strong> <span id="compTotal"></span></p>
+                        <p><strong>Student:</strong> <span id="compNombreUsuario"></span></p>
+                        <p><strong>Student ID:</strong> <span id="compControlUsuario"></span></p>
+                        <p><strong>Payment Method:</strong> <span id="compMetodoPago"></span></p>
+                        <p><strong>Total Paid:</strong> <span id="compTotal"></span></p>
                     </div>
 
                     <div class="alert alert-info">
-                        <h5>📅 Cita para recoger en Dirección:</h5>
-                        <p class="mb-1"><strong>Fecha:</strong> Viernes de la siguiente semana</p>
-                        <p class="mb-1"><strong>Hora:</strong> 10:00 AM - 1:00 PM</p>
-                        <p class="mb-0"><strong>Lugar:</strong> Oficina de Dirección Escolar, Plantel CBTIS 272.</p>
+                        <h5>📅 Book Pickup Appointment:</h5>
+                        <p class="mb-1"><strong>Date:</strong> Friday of the following week</p>
+                        <p class="mb-1"><strong>Time:</strong> 10:00 AM - 1:00 PM</p>
+                        <p class="mb-0"><strong>Location:</strong> School Administration Office, CBTIS 272 Campus.</p>
                     </div>
 
-                    <button class="btn btn-primary w-100 mt-3" onclick="location.reload()">Finalizar y Salir</button>
+                    <button class="btn btn-primary w-100 mt-3" onclick="location.reload()">Finish and Exit</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Script de lógica del Carrito y Secciones -->
     <script>
         let carrito = [];
 
         function agregarAlCarrito(nombreLibro, precio) {
             carrito.push({ nombre: nombreLibro, precio: precio });
             actualizarContador();
-            alert(nombreLibro + " agregado al carrito.");
+            alert(nombreLibro + " added to cart.");
         }
 
         function actualizarContador() {
@@ -241,7 +225,7 @@
             let total = 0;
 
             if (carrito.length === 0) {
-                lista.innerHTML = '<li class="list-group-item text-center text-muted">El carrito está vacío.</li>';
+                lista.innerHTML = '<li class="list-group-item text-center text-muted">Your cart is empty.</li>';
                 document.getElementById("totalPagar").innerText = "$0.00 MXN";
                 return;
             }
@@ -261,11 +245,10 @@
             event.preventDefault();
 
             if (carrito.length === 0) {
-                alert("Tu carrito está vacío.");
+                alert("Your cart is empty.");
                 return;
             }
 
-            // Obtener datos del formulario
             let nombre = document.getElementById("checkoutNombre").value;
             let apellido = document.getElementById("checkoutApellidoP").value;
             let control = document.getElementById("checkoutControl").value;
@@ -273,13 +256,11 @@
 
             let totalTexto = document.getElementById("totalPagar").innerText;
 
-            // Rellenar comprobante
             document.getElementById("compNombreUsuario").innerText = nombre + " " + apellido;
             document.getElementById("compControlUsuario").innerText = control;
-            document.getElementById("compMetodoPago").innerText = pago;
+            document.getElementById("compMetodoPago").innerText = pago === "Efectivo" ? "Cash" : "Credit / Debit Card";
             document.getElementById("compTotal").innerText = totalTexto;
 
-            // Cambiar a vista comprobante
             document.getElementById("seccionCarrito").style.display = "none";
             document.getElementById("seccionComprobante").style.display = "block";
         }
