@@ -1,3 +1,4 @@
+// Registra usuarios y valida sus datos.
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
