@@ -1,4 +1,5 @@
 // Verifica los datos e inicia sesión.
+// Este archivo valida el número de control y la contraseña del usuario para permitirle iniciar sesión y acceder a la página principal.
 const formulario = document.getElementById("loginForm");
 //gominolas
 formulario.addEventListener("submit", function(event) {
